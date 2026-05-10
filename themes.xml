@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.TimeCapsule" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">#5D4037</item>
+        <item name="colorSecondary">#8D6E63</item>
+    </style>
+</resources>

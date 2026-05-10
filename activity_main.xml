@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0EB"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- =================== CREATE SCREEN =================== -->
+        <LinearLayout
+            android:id="@+id/createScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📦 Create Time Capsule"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#3E2723"
+                android:layout_gravity="center_horizontal"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Seal a memory for your future self"
+                android:textSize="14sp"
+                android:textColor="#795548"
+                android:paddingBottom="24dp"
+                android:layout_gravity="center_horizontal" />
+
+            <EditText
+                android:id="@+id/editMessage"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:background="@drawable/rounded_input"
+                android:padding="12dp"
+                android:gravity="top|start"
+                android:hint="Write something..."
+                android:inputType="textMultiLine"
+                android:textColor="#3E2723"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/btnPickImage"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="📷 Choose Photo"
+                android:backgroundTint="#8D6E63"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/btnPickDate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="📅 Pick Unlock Date"
+                android:backgroundTint="#8D6E63"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="🔒 Seal My Time Capsule"
+                android:backgroundTint="#5D4037"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- =================== LOCKED SCREEN =================== -->
+        <LinearLayout
+            android:id="@+id/lockedScreen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔒"
+                android:textSize="72sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Time Capsule Sealed"
+                android:textSize="22sp"
+                android:textColor="#3E2723" />
+        </LinearLayout>
+
+        <!-- =================== OPENED SCREEN =================== -->
+        <LinearLayout
+            android:id="@+id/openedScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvOpenedMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_card"
+                android:padding="16dp"
+                android:text="Your message will appear here"
+                android:textColor="#3E2723" />
+        </LinearLayout>
+
+    </FrameLayout>
+</ScrollView>

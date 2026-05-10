@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0EB">
+
+    <!-- =================== CREATE SCREEN =================== -->
+    <ScrollView android:id="@+id/createScreen" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:fillViewport="true">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="24dp">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Create Time Capsule" android:textSize="24sp" android:textStyle="bold"
+                android:textColor="#3E2723" android:gravity="center"
+                android:layout_marginBottom="24dp" />
+
+            <EditText android:id="@+id/editMessage" android:layout_width="match_parent"
+                android:layout_height="150dp" android:hint="Write your message for the future..."
+                android:gravity="top" android:padding="12dp"
+                android:background="@drawable/rounded_input" android:layout_marginBottom="16dp" />
+
+            <Button android:id="@+id/btnPickImage" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Pick an Image"
+                android:backgroundTint="#8D6E63" android:layout_marginBottom="4dp" />
+
+            <TextView android:id="@+id/tvSelectedImage" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="No image selected"
+                android:textColor="#795548" android:gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <Button android:id="@+id/btnPickDate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Select Unlock Date"
+                android:backgroundTint="#8D6E63" android:layout_marginBottom="4dp" />
+
+            <TextView android:id="@+id/tvSelectedDate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="No date selected"
+                android:textColor="#795548" android:gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="How are you feeling today?" android:textColor="#3E2723"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <Button android:id="@+id/btnMoodHappy" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="😊"
+                    style="?android:attr/borderlessButtonStyle" android:textSize="24sp" />
+
+                <Button android:id="@+id/btnMoodSad" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="😢"
+                    style="?android:attr/borderlessButtonStyle" android:textSize="24sp" />
+
+                <Button android:id="@+id/btnMoodExcited" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1" android:text="🎉"
+                    style="?android:attr/borderlessButtonStyle" android:textSize="24sp" />
+            </LinearLayout>
+
+            <Button android:id="@+id/btnSave" android:layout_width="match_parent"
+                android:layout_height="60dp" android:text="Seal Capsule 🔒"
+                android:backgroundTint="#5D4037" android:textSize="18sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- =================== LOCKED SCREEN =================== -->
+    <LinearLayout android:id="@+id/lockedScreen" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:orientation="vertical" android:gravity="center"
+        android:padding="32dp" android:visibility="gone">
+
+        <ImageView android:layout_width="120dp" android:layout_height="120dp"
+            android:src="@android:drawable/ic_lock_lock" android:contentDescription="Locked"
+            android:layout_marginBottom="24dp" />
+
+        <TextView android:id="@+id/tvLockedMessage" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Your time capsule is sealed."
+            android:textSize="20sp" android:textColor="#3E2723" android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <TextView android:id="@+id/tvLockedDate" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Unlocks on: ..."
+            android:textSize="16sp" android:textColor="#795548" android:gravity="center" />
+
+    </LinearLayout>
+
+    <!-- =================== OPENED SCREEN =================== -->
+    <ScrollView android:id="@+id/openedScreen" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:visibility="gone" android:fillViewport="true">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Your Past Self Says:" android:textSize="22sp" android:textStyle="bold"
+                android:textColor="#3E2723" android:gravity="center"
+                android:layout_marginBottom="24dp" />
+
+            <TextView android:id="@+id/tvOpenedMessage" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="..." android:textSize="18sp"
+                android:textColor="#3E2723" android:background="@drawable/rounded_input"
+                android:padding="16dp" android:layout_marginBottom="16dp" />
+
+            <TextView android:id="@+id/tvOpenedMood" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Mood: "
+                android:textColor="#795548" android:gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <ImageView android:id="@+id/imgOpened" android:layout_width="match_parent"
+                android:layout_height="250dp" android:scaleType="centerCrop"
+                android:layout_marginBottom="24dp" android:visibility="gone"
+                android:contentDescription="Memory Image" />
+
+            <Button android:id="@+id/btnReset" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Start a New Capsule"
+                android:backgroundTint="#8D6E63" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>
